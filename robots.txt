@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Producción
+Sitemap: https://trazo.studio/sitemap.xml
