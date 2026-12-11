@@ -31,7 +31,182 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bone: "#f2efe8",
+            "bone-2": "#f8f5ef",
+            paper: "#fffdf8",
+            ink: "#0d100f",
+            "ink-soft": "#202421",
+            muted: "#64685f",
+            blue: "#31596b",
+            "blue-deep": "#163846",
+            lime: "#d9ff43",
+            "lime-deep": "#b9dc2b"
+          },
+          fontFamily: {
+            sans: ["Manrope", "Segoe UI", "system-ui", "sans-serif"],
+            serif: ["Instrument Serif", "Georgia", "serif"],
+            mono: ["IBM Plex Mono", "Cascadia Mono", "ui-monospace", "monospace"]
+          },
+          backgroundImage: {
+            hero: "radial-gradient(100% 80% at 76% 5%, rgba(217,255,67,0.12), transparent 46%), radial-gradient(90% 90% at 8% 100%, rgba(8,34,43,0.58), transparent 55%), linear-gradient(140deg, #5d8794 0%, #31596b 44%, #1a414f 100%)",
+            orb: "radial-gradient(circle at 33% 28%, #f6ffc6 0%, #d9ff43 7%, #c2e82f 16%, #92b828 28%, #597865 42%, #2a5660 56%, #173d49 67%, #143642 71%, #143642 72%, transparent 72.5%)",
+            menu: "radial-gradient(80% 60% at 100% 0%, rgba(217,255,67,0.13), transparent 58%), linear-gradient(150deg, #31596b 0%, #163846 58%, #0e2832 100%)",
+            quote: "radial-gradient(70% 90% at 100% 0%, rgba(217,255,67,0.1), transparent 58%), linear-gradient(145deg, #3b6777 0%, #31596b 45%, #163846 100%)",
+            contact: "radial-gradient(90% 100% at 100% 0%, rgba(255,255,255,0.2), transparent 55%), linear-gradient(#d9ff43, #d9ff43)",
+            noise: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")"
+          },
+          keyframes: {
+            lineRise: {
+              "0%": { transform: "translateY(116%)" },
+              "100%": { transform: "translateY(0)" }
+            },
+            fadeUp: {
+              "0%": { opacity: "0", transform: "translateY(18px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" }
+            },
+            orbFloat: {
+              "0%": { transform: "translate3d(0, 0, 0) rotate(-1deg)" },
+              "100%": { transform: "translate3d(-18px, 22px, 0) rotate(1.5deg)" }
+            },
+            spin: {
+              to: { transform: "rotate(360deg)" }
+            },
+            marquee: {
+              to: { transform: "translateX(-50%)" }
+            },
+            twinkle: {
+              "0%, 100%": { opacity: "0.35", transform: "scale(0.85) rotate(0deg)" },
+              "50%": { opacity: "1", transform: "scale(1.1) rotate(45deg)" }
+            },
+            scrollLine: {
+              "0%": { transform: "translateX(-100%)" },
+              "45%, 55%": { transform: "translateX(0)" },
+              "100%": { transform: "translateX(100%)" }
+            }
+          },
+          animation: {
+            "line-rise": "lineRise 1.05s cubic-bezier(0.16,1,0.3,1) forwards",
+            "fade-up": "fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards",
+            "orb-float": "orbFloat 16s ease-in-out infinite alternate",
+            "spin-slow": "spin 23s linear infinite",
+            "spin-slower": "spin 60s linear infinite",
+            "spin-marquee": "spin 11s linear infinite",
+            marquee: "marquee 34s linear infinite",
+            twinkle: "twinkle 5s ease-in-out infinite",
+            "scroll-line": "scrollLine 2.5s cubic-bezier(0.16,1,0.3,1) infinite"
+          }
+        }
+      }
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      html {
+        scroll-behavior: smooth;
+        scrollbar-color: #31596b #f2efe8;
+      }
+
+      body {
+        @apply bg-bone font-sans text-base leading-relaxed text-ink antialiased;
+        overflow-x: clip;
+        text-rendering: optimizeLegibility;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      ::selection {
+        @apply bg-lime text-ink;
+      }
+
+      :focus-visible {
+        @apply rounded outline-2 outline-offset-4 outline-ink;
+      }
+
+      .hero :focus-visible,
+      .quote :focus-visible,
+      .footer :focus-visible,
+      .mobile-menu :focus-visible {
+        @apply outline-lime;
+      }
+
+      main:focus {
+        outline: none;
+      }
+
+      body.menu-open .site-header {
+        @apply invisible opacity-0 pointer-events-none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          animation-delay: 0ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+
+        .js [data-reveal] {
+          @apply translate-y-0 opacity-100;
+        }
+
+        .js [data-reveal="clip"] picture,
+        .js [data-reveal="clip"] figcaption {
+          @apply translate-y-0 opacity-100;
+          clip-path: none !important;
+        }
+
+        .marquee {
+          overflow-x: auto;
+        }
+      }
+    }
+
+    @layer components {
+      .js [data-reveal] {
+        @apply translate-y-[30px] opacity-0 transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)];
+      }
+
+      .js [data-reveal][data-in="true"] {
+        @apply translate-y-0 opacity-100;
+      }
+
+      .js [data-reveal="clip"] {
+        @apply translate-y-0 opacity-100;
+      }
+
+      .js [data-reveal="clip"] picture {
+        clip-path: inset(0 0 100% 0 round 22px);
+        @apply transition-[clip-path] duration-[1050ms] ease-[cubic-bezier(0.16,1,0.3,1)];
+      }
+
+      .js [data-reveal="clip"] figcaption {
+        @apply translate-y-2.5 opacity-0 transition duration-700 delay-300;
+      }
+
+      .js [data-reveal="clip"][data-in="true"] picture {
+        @apply [clip-path:inset(0_0_0_0_round_22px)];
+      }
+
+      .js [data-reveal="clip"][data-in="true"] figcaption {
+        @apply translate-y-0 opacity-100;
+      }
+    }
+  </style>
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -61,101 +236,114 @@
   }
   </script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
+<body class="relative">
+  <div class="pointer-events-none fixed inset-0 z-[9999] bg-noise bg-[length:180px_180px] opacity-[0.032]" aria-hidden="true"></div>
 
-  <header class="site-header" data-header>
-    <div class="header-inner">
-      <a class="brand" href="#inicio" aria-label="trazo, volver al inicio">
-        <span class="brand__mark" aria-hidden="true">✦</span>
-        <span class="brand__name">trazo<span class="brand__reg">®</span></span>
+  <a class="skip-link fixed left-3.5 top-3.5 z-[2000] -translate-y-[160%] rounded-full bg-lime px-[18px] py-3 text-[13px] font-bold text-ink transition-transform duration-300 focus-visible:translate-y-0" href="#main">Saltar al contenido</a>
+
+  <header class="site-header group/header fixed left-3 right-3 top-3 z-[900] rounded-[20px] border border-transparent text-bone transition-[background-color,border-color,color,box-shadow] duration-500 data-[scrolled=true]:border-ink/10 data-[scrolled=true]:bg-bone/95 data-[scrolled=true]:text-ink data-[scrolled=true]:shadow-[0_12px_34px_rgba(13,16,15,0.06)] data-[scrolled=true]:backdrop-blur-xl max-[760px]:left-2 max-[760px]:right-2 max-[760px]:top-2" data-header>
+    <div class="mx-auto grid min-h-[66px] w-full max-w-[1440px] grid-cols-[1fr_auto] items-center gap-5 px-5 min-[981px]:grid-cols-[1fr_auto_1fr] max-[760px]:min-h-[60px] max-[760px]:px-[15px]">
+      <a class="group inline-flex items-start justify-self-start gap-[7px] text-[23px] font-extrabold leading-none tracking-[-0.055em] max-[760px]:text-[21px]" href="#inicio" aria-label="trazo, volver al inicio">
+        <span class="translate-y-px text-[15px] font-normal leading-none text-lime transition-transform duration-500 group-hover:rotate-90 group-data-[scrolled=true]/header:text-blue" aria-hidden="true">✦</span>
+        <span>trazo<span class="ml-0.5 inline-block align-top text-[8px] font-medium tracking-normal">®</span></span>
       </a>
 
-      <nav class="nav-pill" aria-label="Navegación principal">
-        <a href="#servicios">Servicios</a>
-        <a href="#metodo">Método</a>
-        <a href="#estudio">Estudio</a>
+      <nav class="hidden justify-self-center gap-0.5 rounded-full border border-bone/20 bg-[#081a20]/[0.93] p-[5px] backdrop-blur-md transition-colors duration-500 min-[981px]:flex group-data-[scrolled=true]/header:border-ink/10 group-data-[scrolled=true]/header:bg-ink/[0.035]" aria-label="Navegación principal">
+        <a class="rounded-full px-[15px] py-2 text-xs font-semibold leading-none text-bone/[0.72] transition-colors duration-300 hover:bg-bone/[0.12] hover:text-bone aria-[current=location]:bg-bone/[0.15] aria-[current=location]:text-bone group-data-[scrolled=true]/header:text-ink/[0.65] group-data-[scrolled=true]/header:hover:bg-ink group-data-[scrolled=true]/header:hover:text-bone group-data-[scrolled=true]/header:aria-[current=location]:bg-ink group-data-[scrolled=true]/header:aria-[current=location]:text-bone" href="#servicios" data-nav-link>Servicios</a>
+        <a class="rounded-full px-[15px] py-2 text-xs font-semibold leading-none text-bone/[0.72] transition-colors duration-300 hover:bg-bone/[0.12] hover:text-bone aria-[current=location]:bg-bone/[0.15] aria-[current=location]:text-bone group-data-[scrolled=true]/header:text-ink/[0.65] group-data-[scrolled=true]/header:hover:bg-ink group-data-[scrolled=true]/header:hover:text-bone group-data-[scrolled=true]/header:aria-[current=location]:bg-ink group-data-[scrolled=true]/header:aria-[current=location]:text-bone" href="#metodo" data-nav-link>Método</a>
+        <a class="rounded-full px-[15px] py-2 text-xs font-semibold leading-none text-bone/[0.72] transition-colors duration-300 hover:bg-bone/[0.12] hover:text-bone aria-[current=location]:bg-bone/[0.15] aria-[current=location]:text-bone group-data-[scrolled=true]/header:text-ink/[0.65] group-data-[scrolled=true]/header:hover:bg-ink group-data-[scrolled=true]/header:hover:text-bone group-data-[scrolled=true]/header:aria-[current=location]:bg-ink group-data-[scrolled=true]/header:aria-[current=location]:text-bone" href="#estudio" data-nav-link>Estudio</a>
       </nav>
 
-      <div class="header-actions">
-        <a class="btn btn--lime btn--small magnetic" href="#contacto">
-          Hablemos <span class="btn__icon" aria-hidden="true">↗</span>
+      <div class="flex items-center justify-self-end gap-2.5">
+        <a class="magnetic group inline-flex min-h-[42px] items-center justify-center gap-3.5 whitespace-nowrap rounded-full border border-transparent bg-lime px-[17px] text-xs font-bold leading-none text-ink transition-[background-color,color,transform] duration-[350ms] [transform:translate3d(var(--mx,0px),var(--my,0px),0)] hover:bg-ink hover:text-lime max-[760px]:hidden" href="#contacto" data-magnetic>
+          Hablemos <span class="grid size-[26px] place-items-center rounded-full bg-ink/10 text-xs transition-transform duration-500 group-hover:rotate-45 group-hover:bg-lime/20" aria-hidden="true">↗</span>
         </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" data-menu-open>
-          <span></span>
-          <span></span>
+        <button class="menu-toggle relative h-11 w-11 rounded-full border border-current text-current transition-colors duration-300 hover:bg-bone/[0.14] min-[981px]:hidden" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" data-menu-open>
+          <span class="absolute left-3 top-[18px] h-[1.5px] w-[18px] bg-current"></span>
+          <span class="absolute bottom-[18px] left-3 h-[1.5px] w-[18px] bg-current"></span>
         </button>
       </div>
     </div>
-    <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
+    <div class="absolute -bottom-px left-5 right-5 h-0.5 overflow-hidden rounded-sm opacity-0 transition-opacity duration-300 group-data-[scrolled=true]/header:opacity-100" aria-hidden="true">
+      <span class="block h-full w-full origin-left scale-x-0 bg-blue" data-progress></span>
+    </div>
   </header>
 
-  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación" aria-hidden="true" inert data-menu>
-    <div class="mobile-menu__top">
-      <a class="brand brand--light" href="#inicio" aria-label="trazo, volver al inicio">
-        <span class="brand__mark" aria-hidden="true">✦</span>
-        <span class="brand__name">trazo<span class="brand__reg">®</span></span>
+  <div class="mobile-menu group/menu invisible fixed inset-0 z-[1000] flex -translate-y-[101%] flex-col overflow-y-auto bg-menu px-[clamp(20px,5vw,42px)] pb-[30px] pt-5 text-bone opacity-0 transition-[transform,opacity,visibility] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación" aria-hidden="true" inert data-menu data-open="false">
+    <div class="pointer-events-none absolute -bottom-[38%] -right-[30%] h-screen max-h-[720px] w-screen max-w-[720px] rounded-full border border-bone/10" aria-hidden="true"></div>
+    <div class="relative z-[1] flex items-center justify-between">
+      <a class="inline-flex items-start gap-[7px] text-[23px] font-extrabold leading-none tracking-[-0.055em] text-bone" href="#inicio" aria-label="trazo, volver al inicio">
+        <span class="translate-y-px text-[15px] font-normal leading-none text-lime" aria-hidden="true">✦</span>
+        <span>trazo<span class="ml-0.5 inline-block align-top text-[8px] font-medium tracking-normal">®</span></span>
       </a>
-      <button class="menu-close" type="button" aria-label="Cerrar menú" data-menu-close>
-        <span></span>
-        <span></span>
+      <button class="relative h-[46px] w-[46px] rounded-full border border-bone/[0.34]" type="button" aria-label="Cerrar menú" data-menu-close>
+        <span class="absolute left-1/2 top-1/2 h-[1.5px] w-[18px] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-current"></span>
+        <span class="absolute left-1/2 top-1/2 h-[1.5px] w-[18px] -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-current"></span>
       </button>
     </div>
-    <nav class="mobile-menu__nav" aria-label="Navegación móvil">
-      <a href="#servicios">Servicios <i aria-hidden="true">↗</i></a>
-      <a href="#metodo">Método <i aria-hidden="true">↗</i></a>
-      <a href="#estudio">Estudio <i aria-hidden="true">↗</i></a>
-      <a href="#contacto">Contacto <i aria-hidden="true">↗</i></a>
+
+    <nav class="mt-[clamp(38px,8vh,72px)] flex flex-col border-t border-bone/[0.18]" aria-label="Navegación móvil">
+      <a class="flex translate-y-[22px] items-center gap-3.5 border-b border-bone/[0.18] py-[15px] text-[clamp(2.5rem,9vw,4rem)] font-medium leading-none tracking-[-0.06em] opacity-0 transition duration-500 hover:text-lime group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100 group-data-[open=true]/menu:delay-150" href="#servicios">Servicios <i class="ml-auto text-[0.46em] not-italic text-lime transition-transform duration-300 hover:translate-x-1 hover:-translate-y-1" aria-hidden="true">↗</i></a>
+      <a class="flex translate-y-[22px] items-center gap-3.5 border-b border-bone/[0.18] py-[15px] text-[clamp(2.5rem,9vw,4rem)] font-medium leading-none tracking-[-0.06em] opacity-0 transition duration-500 hover:text-lime group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100 group-data-[open=true]/menu:delay-[210ms]" href="#metodo">Método <i class="ml-auto text-[0.46em] not-italic text-lime" aria-hidden="true">↗</i></a>
+      <a class="flex translate-y-[22px] items-center gap-3.5 border-b border-bone/[0.18] py-[15px] text-[clamp(2.5rem,9vw,4rem)] font-medium leading-none tracking-[-0.06em] opacity-0 transition duration-500 hover:text-lime group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100 group-data-[open=true]/menu:delay-[270ms]" href="#estudio">Estudio <i class="ml-auto text-[0.46em] not-italic text-lime" aria-hidden="true">↗</i></a>
+      <a class="flex translate-y-[22px] items-center gap-3.5 border-b border-bone/[0.18] py-[15px] text-[clamp(2.5rem,9vw,4rem)] font-medium leading-none tracking-[-0.06em] opacity-0 transition duration-500 hover:text-lime group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100 group-data-[open=true]/menu:delay-[330ms]" href="#contacto">Contacto <i class="ml-auto text-[0.46em] not-italic text-lime" aria-hidden="true">↗</i></a>
     </nav>
-    <div class="mobile-menu__footer">
-      <a href="mailto:hola@trazo.studio">hola@trazo.studio</a>
+
+    <div class="relative z-[1] mt-auto flex flex-col justify-between gap-5 pt-10 font-mono text-[10px] uppercase leading-relaxed tracking-[0.04em] text-bone/[0.68] min-[761px]:flex-row">
+      <a class="text-lime" href="mailto:hola@trazo.studio">hola@trazo.studio</a>
       <p>Buenos Aires · Argentina<br>Trabajamos en remoto</p>
     </div>
   </div>
 
   <main id="main" tabindex="-1">
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero__art" aria-hidden="true">
-        <div class="orb"></div>
-        <div class="orbit orbit--one"></div>
-        <div class="orbit orbit--two"></div>
-        <span class="hero__spark hero__spark--one">✦</span>
-        <span class="hero__spark hero__spark--two">✦</span>
-        <span class="hero__spark hero__spark--three">✦</span>
+    <section class="hero relative isolate mx-3 mt-3 flex min-h-[calc(100svh-12px)] flex-col overflow-hidden rounded-[28px] bg-hero px-[clamp(24px,5vw,76px)] pb-[clamp(26px,3vw,38px)] pt-[clamp(132px,17vh,190px)] text-bone shadow-[inset_0_0_0_1px_rgba(242,239,232,0.1)] max-[760px]:mx-2 max-[760px]:mt-2 max-[760px]:min-h-[calc(100svh-8px)] max-[760px]:rounded-3xl max-[760px]:px-5 max-[760px]:pb-[22px] max-[760px]:pt-28" id="inicio" aria-labelledby="hero-title">
+      <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <div class="absolute -right-[7%] -top-[19%] aspect-square w-[min(63vw,830px)] animate-orb-float rounded-full bg-orb shadow-[inset_-36px_-58px_110px_rgba(4,23,29,0.5),inset_20px_20px_70px_rgba(246,255,198,0.18),0_0_120px_rgba(217,255,67,0.1)] will-change-transform max-[980px]:-right-[20%] max-[980px]:-top-[12%] max-[980px]:w-[min(88vw,760px)] max-[980px]:opacity-[0.86] max-[760px]:-right-[48%] max-[760px]:-top-[7%] max-[760px]:w-[128vw] max-[760px]:opacity-[0.42]">
+          <div class="absolute inset-[-13%] rounded-full border border-bone/[0.18]"></div>
+          <div class="absolute inset-[8%] rounded-full border border-[#091e24]/[0.14]"></div>
+        </div>
+        <div class="absolute -right-[12%] -top-[22%] aspect-square w-[min(75vw,980px)] rotate-[-18deg] scale-y-[0.34] rounded-full border border-bone/20 max-[980px]:-right-[28%] max-[980px]:-top-[16%] max-[980px]:w-[min(105vw,900px)] max-[760px]:-right-[68%] max-[760px]:-top-[2%] max-[760px]:w-[165vw] max-[760px]:opacity-55"></div>
+        <div class="absolute right-[3%] top-[13%] aspect-square w-[min(52vw,680px)] rotate-[22deg] scale-y-[0.48] rounded-full border border-lime/[0.24] opacity-60 max-[980px]:hidden"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(9,30,38,0.26))]"></div>
+        <span class="absolute right-[41%] top-[24%] animate-twinkle text-[17px] leading-none text-lime">✦</span>
+        <span class="absolute right-[9%] top-[59%] animate-twinkle text-[11px] leading-none text-lime [animation-delay:-1.4s] max-[760px]:hidden">✦</span>
+        <span class="absolute right-[6%] top-[16%] animate-twinkle text-[13px] leading-none text-lime [animation-delay:-2.8s] max-[760px]:hidden">✦</span>
       </div>
+      <div class="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(8,34,43,0.32)_0%,rgba(8,34,43,0.12)_44%,transparent_70%)] max-[760px]:bg-[linear-gradient(180deg,rgba(8,34,43,0.4)_0%,rgba(8,34,43,0.16)_48%,transparent_76%)]" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 z-[2] bg-noise bg-[length:180px_180px] opacity-[0.23] mix-blend-soft-light" aria-hidden="true"></div>
 
-      <div class="hero__content">
-        <h1 class="hero__title" id="hero-title">
-          <span class="hero__line"><span>Marcas que</span></span>
-          <span class="hero__line"><span>no se</span></span>
-          <span class="hero__line"><span class="serif">ignoran.</span></span>
+      <div class="relative z-[3] mx-auto w-full max-w-[1440px]">
+        <h1 class="max-w-[1050px] text-[clamp(3.8rem,8.6vw,9.2rem)] font-medium leading-[0.86] tracking-[-0.068em] max-[1180px]:max-w-[900px] max-[980px]:max-w-[760px] max-[980px]:text-[clamp(3.6rem,9.8vw,7.2rem)] max-[760px]:text-[clamp(3.15rem,14.3vw,5.7rem)] max-[760px]:leading-[0.88] max-[760px]:tracking-[-0.07em] max-[420px]:text-[13.9vw]" id="hero-title">
+          <span class="block -mb-[0.055em] overflow-hidden pb-[0.055em]"><span class="block translate-y-[116%] animate-line-rise">Marcas que</span></span>
+          <span class="block -mb-[0.055em] overflow-hidden pb-[0.055em]"><span class="block translate-y-[116%] animate-line-rise [animation-delay:290ms]">no se</span></span>
+          <span class="block -mb-[0.055em] overflow-hidden pb-[0.055em]"><span class="block translate-y-[116%] animate-line-rise [animation-delay:380ms]"><span class="inline-block pr-[0.08em] font-serif text-[1.075em] italic font-normal leading-[0.86] tracking-[-0.035em] text-lime max-[760px]:text-[1.045em]">ignoran.</span></span></span>
         </h1>
 
-        <div class="hero__row">
-          <p class="hero__lead">
+        <div class="mt-[clamp(34px,5vh,58px)] flex flex-col items-start gap-7 min-[761px]:flex-row min-[761px]:items-end min-[761px]:justify-between min-[761px]:gap-10 max-[760px]:mt-9">
+          <p class="max-w-[470px] animate-fade-up text-[14.5px] leading-[1.6] text-bone/70 opacity-0 [animation-delay:700ms] min-[761px]:text-[clamp(0.95rem,1.2vw,1.06rem)] min-[761px]:leading-[1.58]">
             Estrategia, contenido y performance para marcas que quieren dejar de ser una opción más.
-            <strong>Menos ruido. Más intención.</strong>
+            <strong class="font-semibold text-bone">Menos ruido. Más intención.</strong>
           </p>
-          <div class="hero__actions">
-            <a class="btn btn--lime magnetic" href="#contacto">
-              Arrancar un proyecto <span class="btn__icon" aria-hidden="true">↗</span>
+          <div class="flex w-full animate-fade-up flex-wrap gap-2.5 opacity-0 [animation-delay:820ms] max-[420px]:flex-col max-[420px]:items-stretch min-[761px]:w-auto">
+            <a class="magnetic group inline-flex min-h-[50px] items-center justify-center gap-3.5 whitespace-nowrap rounded-full border border-transparent bg-lime px-[22px] text-xs font-bold leading-none text-ink transition-[background-color,color,transform] duration-[350ms] [transform:translate3d(var(--mx,0px),var(--my,0px),0)] hover:bg-ink hover:text-lime min-[761px]:min-h-[52px] min-[761px]:text-[13px] max-[420px]:w-full" href="#contacto" data-magnetic>
+              Arrancar un proyecto <span class="grid size-[26px] place-items-center rounded-full bg-ink/10 text-xs transition-transform duration-500 group-hover:rotate-45 group-hover:bg-lime/20" aria-hidden="true">↗</span>
             </a>
-            <a class="btn btn--ghost" href="#servicios">
-              Ver servicios <span class="btn__icon" aria-hidden="true">↓</span>
+            <a class="group inline-flex min-h-[50px] items-center justify-center gap-3.5 whitespace-nowrap rounded-full border border-bone/[0.42] px-[22px] text-xs font-bold leading-none text-bone transition-[background-color,border-color,color] duration-[350ms] hover:border-bone hover:bg-bone hover:text-ink min-[761px]:min-h-[52px] min-[761px]:text-[13px] max-[420px]:w-full" href="#servicios">
+              Ver servicios <span class="grid size-[26px] place-items-center rounded-full bg-transparent text-xs transition-transform duration-500 group-hover:rotate-45 group-hover:bg-ink/10" aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
       </div>
 
-      <div class="hero__meta">
-        <a class="scroll-cue" href="#estudio">
-          <span class="scroll-cue__line" aria-hidden="true"></span>
+      <div class="relative z-[3] mt-auto flex w-full max-w-[1440px] animate-fade-up items-center justify-center self-center border-t border-bone/[0.16] pt-[clamp(32px,6vh,58px)] font-mono text-[9.5px] uppercase leading-snug tracking-[0.08em] text-bone/[0.56] opacity-0 [animation-delay:960ms] max-[760px]:pt-6 [@media(max-height:640px)]:hidden">
+        <a class="inline-flex items-center gap-3 text-bone/[0.68] transition-colors duration-300 hover:text-bone" href="#estudio">
+          <span class="relative block h-px w-[46px] overflow-hidden bg-bone/25" aria-hidden="true"><span class="absolute inset-0 animate-scroll-line bg-lime"></span></span>
           <span>Bajá para explorar</span>
         </a>
       </div>
 
-      <div class="rotating-badge" aria-hidden="true">
-        <svg viewBox="0 0 120 120" role="presentation" focusable="false">
+      <div class="absolute bottom-[clamp(92px,11vh,126px)] right-[clamp(34px,4.5vw,64px)] z-[2] hidden size-[124px] animate-fade-up place-items-center text-bone/[0.74] opacity-0 [animation-delay:1s] min-[1181px]:grid" aria-hidden="true">
+        <svg class="absolute inset-0 h-full w-full animate-spin-slow [&_text]:fill-current [&_text]:font-mono [&_text]:text-[8.8px] [&_text]:uppercase [&_text]:tracking-[2.1px]" viewBox="0 0 120 120" role="presentation" focusable="false">
           <defs>
             <path id="badge-circle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"></path>
           </defs>
@@ -163,316 +351,325 @@
             <textPath href="#badge-circle">MARKETING CON INTENCIÓN · BS AS · </textPath>
           </text>
         </svg>
-        <span class="rotating-badge__center">✦</span>
+        <span class="relative z-[1] grid size-[38px] place-items-center rounded-full border border-bone/[0.24] text-[15px] text-lime">✦</span>
       </div>
     </section>
 
-    <section class="trust" aria-label="Marcas que confían en trazo">
-      <div class="shell trust__inner">
-        <p class="trust__label">Marcas que ya no pasan desapercibidas</p>
-        <ul class="trust__logos">
-          <li><span class="client-logo client-logo--serif">norte<em>*</em></span></li>
-          <li><span class="client-logo client-logo--wide">HILO</span></li>
-          <li><span class="client-logo client-logo--mono">bendito®</span></li>
-          <li><span class="client-logo client-logo--heavy">MAREA</span></li>
-          <li><span class="client-logo client-logo--italic">pulso</span></li>
-          <li><span class="client-logo client-logo--tight">casalenta</span></li>
+    <section class="pb-0" aria-label="Marcas que confían en trazo">
+      <div class="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-[22px] border-b border-ink/[0.14] px-[clamp(20px,4vw,48px)] py-7 min-[761px]:grid-cols-[190px_minmax(0,1fr)] min-[761px]:gap-10 min-[761px]:py-[38px]">
+        <p class="max-w-[170px] font-mono text-[9.5px] uppercase leading-[1.55] tracking-[0.07em] text-muted max-[760px]:max-w-none">Marcas que ya no pasan desapercibidas</p>
+        <ul class="grid grid-cols-2 items-center justify-items-start gap-[22px_30px] min-[761px]:flex min-[761px]:flex-wrap min-[761px]:justify-between min-[761px]:gap-[22px_38px]" aria-label="Clientes">
+          <li><span class="inline-block whitespace-nowrap font-serif text-[27px] leading-none tracking-[-0.03em] text-ink opacity-[0.62] transition duration-300 hover:-translate-y-0.5 hover:opacity-100 max-[420px]:text-2xl">norte<em class="not-italic text-blue">*</em></span></li>
+          <li><span class="inline-block whitespace-nowrap text-sm font-semibold tracking-[0.24em] text-ink opacity-[0.62] transition duration-300 hover:-translate-y-0.5 hover:opacity-100">HILO</span></li>
+          <li><span class="inline-block whitespace-nowrap font-mono text-sm tracking-[-0.04em] text-ink opacity-[0.62] transition duration-300 hover:-translate-y-0.5 hover:opacity-100">bendito®</span></li>
+          <li><span class="inline-block whitespace-nowrap text-[17px] font-extrabold tracking-[0.06em] text-ink opacity-[0.62] transition duration-300 hover:-translate-y-0.5 hover:opacity-100 max-[420px]:text-[15px]">MAREA</span></li>
+          <li><span class="inline-block whitespace-nowrap font-serif text-[29px] italic leading-none tracking-[-0.04em] text-ink opacity-[0.62] transition duration-300 hover:-translate-y-0.5 hover:opacity-100 max-[420px]:text-2xl">pulso</span></li>
+          <li><span class="inline-block whitespace-nowrap text-[19px] font-bold tracking-[-0.07em] text-ink opacity-[0.62] transition duration-300 hover:-translate-y-0.5 hover:opacity-100">casalenta</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="section about" id="estudio" aria-labelledby="estudio-title">
-      <div class="shell">
-        <div class="section-head section-head--split">
+    <section class="pb-[clamp(72px,8vw,112px)] pt-20 scroll-mt-28 min-[761px]:pt-[clamp(84px,10vw,132px)] max-[760px]:py-[76px]" id="estudio" aria-labelledby="estudio-title">
+      <div class="mx-auto w-full max-w-[1280px] px-[clamp(20px,4vw,48px)]">
+        <div class="grid gap-7 min-[981px]:grid-cols-[1.2fr_0.8fr] min-[981px]:items-end min-[981px]:gap-[clamp(36px,6vw,96px)]">
           <div data-reveal>
-            <h2 class="h2" id="estudio-title">Pensamos como estrategas.<br>Ejecutamos como <em>creadores.</em></h2>
+            <h2 class="max-w-[780px] text-[clamp(2.45rem,9.4vw,4rem)] font-medium leading-[0.94] tracking-[-0.06em] [&_em]:font-serif [&_em]:text-[1.04em] [&_em]:font-normal [&_em]:italic [&_em]:tracking-[-0.025em] [&_em]:text-blue min-[761px]:text-[clamp(2.7rem,5.5vw,5.15rem)]" id="estudio-title">Pensamos como estrategas.<br>Ejecutamos como <em>creadores.</em></h2>
           </div>
-          <div class="section-head__aside" data-reveal style="--delay: 120ms;">
-            <p class="lead">Trabajamos con marcas ambiciosas que necesitan claridad para crecer. Sin vueltas, sin intermediarios y sin presentaciones de 80 diapositivas.</p>
-            <p>Un equipo pequeño, obsesionado con el detalle y con los números. Nos implicamos como si tu negocio fuera nuestro porque, durante el tiempo que trabajamos juntos, lo es.</p>
+          <div class="max-w-[560px] text-[15px] leading-[1.66] text-muted min-[981px]:max-w-[470px] min-[981px]:justify-self-end" data-reveal data-delay="120">
+            <p class="text-[16px] font-medium leading-[1.5] tracking-[-0.018em] text-ink min-[761px]:text-[clamp(1.04rem,1.45vw,1.24rem)]">Trabajamos con marcas ambiciosas que necesitan claridad para crecer. Sin vueltas, sin intermediarios y sin presentaciones de 80 diapositivas.</p>
+            <p class="mt-[18px]">Un equipo pequeño, obsesionado con el detalle y con los números. Nos implicamos como si tu negocio fuera nuestro porque, durante el tiempo que trabajamos juntos, lo es.</p>
           </div>
         </div>
 
-        <div class="stats">
-          <article class="stat" data-reveal>
-            <span class="stat__star" aria-hidden="true">✦</span>
-            <p class="stat__number"><span data-count="120" data-suffix="+">120+</span></p>
-            <p class="stat__label">Marcas acompañadas</p>
-            <p class="stat__copy">De startups pre-seed a empresas que ya no necesitan presentarse.</p>
+        <div class="mt-10 grid grid-cols-1 gap-3.5 min-[761px]:mt-[clamp(48px,6vw,74px)] min-[761px]:grid-cols-2 min-[981px]:grid-cols-3">
+          <article class="relative flex min-h-[180px] flex-col overflow-hidden rounded-[20px] border border-ink/[0.14] bg-bone-2 p-6 transition duration-500 hover:-translate-y-1 hover:border-ink/[0.26] hover:bg-paper min-[761px]:min-h-[210px]" data-reveal>
+            <span class="absolute right-6 top-[22px] text-[13px] text-blue opacity-60" aria-hidden="true">✦</span>
+            <p class="text-[clamp(2.9rem,4.3vw,4.15rem)] font-medium leading-[0.9] tracking-[-0.07em] tabular-nums"><span data-count="120" data-suffix="+">120+</span></p>
+            <p class="mt-3.5 font-mono text-[10px] font-medium uppercase leading-[1.3] tracking-[0.08em] text-ink">Marcas acompañadas</p>
+            <p class="mt-auto max-w-[290px] pt-6 text-[13px] leading-[1.58] text-muted">De startups pre-seed a empresas que ya no necesitan presentarse.</p>
           </article>
-          <article class="stat" data-reveal style="--delay: 100ms;">
-            <span class="stat__star" aria-hidden="true">✦</span>
-            <p class="stat__number"><span data-count="3.4" data-decimals="1" data-suffix="x">3,4x</span></p>
-            <p class="stat__label">Retorno medio</p>
-            <p class="stat__copy">En campañas de adquisición de los últimos 24 meses. Sin métricas de vanidad.</p>
+          <article class="relative mt-0 flex min-h-[180px] flex-col overflow-hidden rounded-[20px] border border-ink/[0.14] bg-bone-2 p-6 transition duration-500 hover:-translate-y-1 hover:border-ink/[0.26] hover:bg-paper min-[761px]:mt-6 min-[761px]:min-h-[210px] max-[760px]:mt-0" data-reveal data-delay="100">
+            <span class="absolute right-6 top-[22px] text-[13px] text-blue opacity-60" aria-hidden="true">✦</span>
+            <p class="text-[clamp(2.9rem,4.3vw,4.15rem)] font-medium leading-[0.9] tracking-[-0.07em] tabular-nums"><span data-count="3.4" data-decimals="1" data-suffix="x">3,4x</span></p>
+            <p class="mt-3.5 font-mono text-[10px] font-medium uppercase leading-[1.3] tracking-[0.08em] text-ink">Retorno medio</p>
+            <p class="mt-auto max-w-[290px] pt-6 text-[13px] leading-[1.58] text-muted">En campañas de adquisición de los últimos 24 meses. Sin métricas de vanidad.</p>
           </article>
-          <article class="stat" data-reveal style="--delay: 200ms;">
-            <span class="stat__star" aria-hidden="true">✦</span>
-            <p class="stat__number"><span data-count="8" data-pad="2">08</span></p>
-            <p class="stat__label">Años construyendo</p>
-            <p class="stat__copy">Marcas con criterio, negocio y una idea clara de hacia dónde van.</p>
+          <article class="relative flex min-h-[180px] flex-col overflow-hidden rounded-[20px] border border-ink/[0.14] bg-bone-2 p-6 transition duration-500 hover:-translate-y-1 hover:border-ink/[0.26] hover:bg-paper min-[761px]:col-span-2 min-[761px]:min-h-[180px] min-[981px]:col-span-1 min-[981px]:min-h-[210px]" data-reveal data-delay="200">
+            <span class="absolute right-6 top-[22px] text-[13px] text-blue opacity-60" aria-hidden="true">✦</span>
+            <p class="text-[clamp(2.9rem,4.3vw,4.15rem)] font-medium leading-[0.9] tracking-[-0.07em] tabular-nums"><span data-count="8" data-pad="2">08</span></p>
+            <p class="mt-3.5 font-mono text-[10px] font-medium uppercase leading-[1.3] tracking-[0.08em] text-ink">Años construyendo</p>
+            <p class="mt-auto max-w-[290px] pt-6 text-[13px] leading-[1.58] text-muted">Marcas con criterio, negocio y una idea clara de hacia dónde van.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section services" id="servicios" aria-labelledby="servicios-title">
-      <div class="shell">
-        <div class="section-head section-head--split section-head--services">
+    <section class="pb-[clamp(60px,8vw,100px)] pt-[76px] scroll-mt-28 min-[761px]:pb-[clamp(60px,8vw,100px)] min-[761px]:pt-[clamp(32px,5vw,56px)] max-[760px]:pt-[22px]" id="servicios" aria-labelledby="servicios-title">
+      <div class="mx-auto w-full max-w-[1280px] px-[clamp(20px,4vw,48px)]">
+        <div class="grid gap-7 border-t border-ink/[0.14] pt-6 min-[981px]:grid-cols-[1.2fr_0.8fr] min-[981px]:items-end min-[981px]:gap-[clamp(36px,6vw,96px)]">
           <div data-reveal>
-            <h2 class="h2" id="servicios-title">De ser una opción<br>a ser <em>la elección.</em></h2>
+            <h2 class="max-w-[780px] text-[clamp(2.45rem,9.4vw,4rem)] font-medium leading-[0.94] tracking-[-0.06em] [&_em]:font-serif [&_em]:text-[1.04em] [&_em]:font-normal [&_em]:italic [&_em]:tracking-[-0.025em] [&_em]:text-blue min-[761px]:text-[clamp(2.7rem,5.5vw,5.15rem)]" id="servicios-title">De ser una opción<br>a ser <em>la elección.</em></h2>
           </div>
-          <p class="section-intro" data-reveal style="--delay: 120ms;">No creemos en fórmulas mágicas. Creemos en un sistema que conecta lo que eres, lo que dices y lo que mides. Tres piezas. Un mismo objetivo: crecer.</p>
+          <p class="max-w-[560px] text-[15px] leading-[1.68] text-muted min-[981px]:max-w-[430px] min-[981px]:justify-self-end" data-reveal data-delay="120">No creemos en fórmulas mágicas. Creemos en un sistema que conecta lo que eres, lo que dices y lo que mides. Tres piezas. Un mismo objetivo: crecer.</p>
         </div>
 
-        <div class="services__list">
-          <article class="service" data-reveal>
-            <div class="service__content">
-              <div class="service__index">
-                <span class="service__kicker">Estrategia &amp; branding</span>
+        <div class="mt-11 min-[761px]:mt-[clamp(44px,6vw,70px)]">
+          <article class="group/service grid items-center gap-6 border-t border-ink/[0.14] py-[42px] min-[981px]:grid-cols-[1.04fr_0.96fr] min-[981px]:gap-[clamp(36px,6vw,88px)] min-[981px]:py-[clamp(42px,5.5vw,76px)]" data-reveal>
+            <div class="relative z-[1] max-w-[680px] min-[981px]:max-w-[570px]">
+              <div class="flex items-center gap-3.5">
+                <span class="block h-px w-[22px] bg-blue"></span>
+                <span class="font-mono text-[10px] font-medium uppercase leading-tight tracking-[0.08em] text-muted">Estrategia &amp; branding</span>
               </div>
-              <h3 class="service__title">El qué<br>y el <em>por qué.</em></h3>
-              <p class="service__copy">Antes de crear, entendemos. Investigamos tu mercado, tus clientes y tus oportunidades para construir un posicionamiento que no se pueda copiar.</p>
-              <ul class="tags" aria-label="Servicios incluidos">
-                <li>Research</li>
-                <li>Posicionamiento</li>
-                <li>Identidad verbal</li>
-                <li>Lanzamientos</li>
+              <h3 class="mt-6 text-[clamp(2.8rem,12vw,4.3rem)] font-medium leading-[0.9] tracking-[-0.062em] transition-transform duration-500 [&_em]:font-serif [&_em]:text-[1.05em] [&_em]:font-normal [&_em]:italic [&_em]:tracking-[-0.03em] [&_em]:text-blue group-hover/service:translate-x-1.5 min-[761px]:text-[clamp(2.7rem,4.9vw,5rem)] max-[760px]:group-hover/service:translate-x-0">El qué<br>y el <em>por qué.</em></h3>
+              <p class="mt-6 max-w-[480px] text-[14px] leading-[1.68] text-muted min-[761px]:text-[15px]">Antes de crear, entendemos. Investigamos tu mercado, tus clientes y tus oportunidades para construir un posicionamiento que no se pueda copiar.</p>
+              <ul class="mt-6 flex flex-wrap gap-[7px]" aria-label="Servicios incluidos">
+                <li class="rounded-full border border-ink/[0.14] px-[11px] py-[7px] font-mono text-[9.5px] leading-none tracking-[0.02em] text-ink-soft transition group-hover/service:border-ink/[0.26] group-hover/service:bg-bone-2">Research</li>
+                <li class="rounded-full border border-ink/[0.14] px-[11px] py-[7px] font-mono text-[9.5px] leading-none tracking-[0.02em] text-ink-soft transition group-hover/service:border-ink/[0.26] group-hover/service:bg-bone-2">Posicionamiento</li>
+                <li class="rounded-full border border-ink/[0.14] px-[11px] py-[7px] font-mono text-[9.5px] leading-none tracking-[0.02em] text-ink-soft transition group-hover/service:border-ink/[0.26] group-hover/service:bg-bone-2">Identidad verbal</li>
+                <li class="rounded-full border border-ink/[0.14] px-[11px] py-[7px] font-mono text-[9.5px] leading-none tracking-[0.02em] text-ink-soft transition group-hover/service:border-ink/[0.26] group-hover/service:bg-bone-2">Lanzamientos</li>
               </ul>
-              <a class="service__cta" href="#contacto" data-service="Estrategia y branding">
-                Hablemos de estrategia <span class="service__arrow" aria-hidden="true">↗</span>
+              <a class="group/cta mt-8 inline-flex items-center gap-[13px] rounded-full border border-ink/[0.26] py-[13px] pl-[19px] pr-4 text-xs font-bold leading-none text-ink transition-[background-color,border-color,color] duration-[350ms] hover:border-ink hover:bg-ink hover:text-bone" href="#contacto" data-service="Estrategia y branding">
+                Hablemos de estrategia <span class="grid size-6 place-items-center rounded-full bg-lime text-[11px] text-ink transition-transform duration-500 group-hover/cta:rotate-45" aria-hidden="true">↗</span>
               </a>
             </div>
-            <figure class="service__media" data-reveal="clip">
-              <picture>
+            <figure class="group/media relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-blue-deep min-[981px]:rounded-[22px]" data-reveal="clip">
+              <picture class="block h-full w-full">
                 <source srcset="assets/img/strategy.webp" type="image/webp">
-                <img src="assets/img/strategy.jpg" alt="Equipo trabajando en una sesión de estrategia de marca con notas de colores en la pared" width="1600" height="1067" loading="lazy" decoding="async">
+                <img class="h-full w-full object-cover object-[center_45%] saturate-[0.82] contrast-[1.02] transition duration-1000 group-hover/media:scale-[1.035] group-hover/media:saturate-100" src="assets/img/strategy.jpg" alt="Equipo trabajando en una sesión de estrategia de marca con notas de colores en la pared" width="1600" height="1067" loading="lazy" decoding="async">
               </picture>
-              <figcaption><span aria-hidden="true"></span> Estrategia &amp; branding</figcaption>
+              <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_54%,rgba(8,24,30,0.36)),linear-gradient(135deg,rgba(49,89,107,0.12),transparent_55%)]" aria-hidden="true"></div>
+              <figcaption class="absolute bottom-4 left-4 right-4 z-[1] flex items-center gap-2 rounded-full border border-bone/[0.18] bg-[#09191e]/[0.52] px-3 py-[9px] font-mono text-[9px] uppercase leading-none tracking-[0.05em] text-bone/80 backdrop-blur-md"><span class="size-[5px] rounded-full bg-lime" aria-hidden="true"></span> Estrategia &amp; branding</figcaption>
             </figure>
           </article>
 
-          <article class="service" data-reveal>
-            <div class="service__content">
-              <div class="service__index">
-                <span class="service__kicker">Contenido &amp; social</span>
+          <article class="group/service grid items-center gap-6 border-t border-ink/[0.14] py-[42px] min-[981px]:grid-cols-[1.04fr_0.96fr] min-[981px]:gap-[clamp(36px,6vw,88px)] min-[981px]:py-[clamp(42px,5.5vw,76px)]" data-reveal>
+            <div class="relative z-[1] max-w-[680px] min-[981px]:order-2 min-[981px]:max-w-[570px] min-[981px]:justify-self-end">
+              <div class="flex items-center gap-3.5">
+                <span class="block h-px w-[22px] bg-blue"></span>
+                <span class="font-mono text-[10px] font-medium uppercase leading-tight tracking-[0.08em] text-muted">Contenido &amp; social</span>
               </div>
-              <h3 class="service__title">El cómo<br>se <em>siente.</em></h3>
-              <p class="service__copy">Creamos universos visuales y narrativas que la gente quiera compartir. Contenido con criterio, no por llenar el calendario.</p>
-              <ul class="tags" aria-label="Servicios incluidos">
-                <li>Dirección creativa</li>
-                <li>Producción</li>
-                <li>Social media</li>
-                <li>Copy</li>
+              <h3 class="mt-6 text-[clamp(2.8rem,12vw,4.3rem)] font-medium leading-[0.9] tracking-[-0.062em] transition-transform duration-500 [&_em]:font-serif [&_em]:text-[1.05em] [&_em]:font-normal [&_em]:italic [&_em]:tracking-[-0.03em] [&_em]:text-blue group-hover/service:translate-x-1.5 min-[761px]:text-[clamp(2.7rem,4.9vw,5rem)] max-[760px]:group-hover/service:translate-x-0">El cómo<br>se <em>siente.</em></h3>
+              <p class="mt-6 max-w-[480px] text-[14px] leading-[1.68] text-muted min-[761px]:text-[15px]">Creamos universos visuales y narrativas que la gente quiera compartir. Contenido con criterio, no por llenar el calendario.</p>
+              <ul class="mt-6 flex flex-wrap gap-[7px]" aria-label="Servicios incluidos">
+                <li class="rounded-full border border-ink/[0.14] px-[11px] py-[7px] font-mono text-[9.5px] leading-none tracking-[0.02em] text-ink-soft transition group-hover/service:border-ink/[0.26] group-hover/service:bg-bone-2">Dirección creativa</li>
+                <li class="rounded-full border border-ink/[0.14] px-[11px] py-[7px] font-mono text-[9.5px] leading-none tracking-[0.02em] text-ink-soft transition group-hover/service:border-ink/[0.26] group-hover/service:bg-bone-2">Producción</li>
+                <li class="rounded-full border border-ink/[0.14] px-[11px] py-[7px] font-mono text-[9.5px] leading-none tracking-[0.02em] text-ink-soft transition group-hover/service:border-ink/[0.26] group-hover/service:bg-bone-2">Social media</li>
+                <li class="rounded-full border border-ink/[0.14] px-[11px] py-[7px] font-mono text-[9.5px] leading-none tracking-[0.02em] text-ink-soft transition group-hover/service:border-ink/[0.26] group-hover/service:bg-bone-2">Copy</li>
               </ul>
-              <a class="service__cta" href="#contacto" data-service="Contenido y social">
-                Hablemos de contenido <span class="service__arrow" aria-hidden="true">↗</span>
+              <a class="group/cta mt-8 inline-flex items-center gap-[13px] rounded-full border border-ink/[0.26] py-[13px] pl-[19px] pr-4 text-xs font-bold leading-none text-ink transition-[background-color,border-color,color] duration-[350ms] hover:border-ink hover:bg-ink hover:text-bone" href="#contacto" data-service="Contenido y social">
+                Hablemos de contenido <span class="grid size-6 place-items-center rounded-full bg-lime text-[11px] text-ink transition-transform duration-500 group-hover/cta:rotate-45" aria-hidden="true">↗</span>
               </a>
             </div>
-            <figure class="service__media" data-reveal="clip">
-              <picture>
+            <figure class="group/media relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-blue-deep min-[981px]:order-1 min-[981px]:aspect-[4/4.5] min-[981px]:rounded-[22px] max-[760px]:aspect-[4/3]" data-reveal="clip">
+              <picture class="block h-full w-full">
                 <source srcset="assets/img/content.webp" type="image/webp">
-                <img src="assets/img/content.jpg" alt="Manos trabajando con una tablet y una revista de diseño sobre una mesa" width="1600" height="2000" loading="lazy" decoding="async">
+                <img class="h-full w-full object-cover object-[center_54%] saturate-[0.82] contrast-[1.02] transition duration-1000 group-hover/media:scale-[1.035] group-hover/media:saturate-100" src="assets/img/content.jpg" alt="Manos trabajando con una tablet y una revista de diseño sobre una mesa" width="1600" height="2000" loading="lazy" decoding="async">
               </picture>
-              <figcaption><span aria-hidden="true"></span> Contenido &amp; social</figcaption>
+              <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_54%,rgba(8,24,30,0.36)),linear-gradient(135deg,rgba(49,89,107,0.12),transparent_55%)]" aria-hidden="true"></div>
+              <figcaption class="absolute bottom-4 left-4 right-4 z-[1] flex items-center gap-2 rounded-full border border-bone/[0.18] bg-[#09191e]/[0.52] px-3 py-[9px] font-mono text-[9px] uppercase leading-none tracking-[0.05em] text-bone/80 backdrop-blur-md"><span class="size-[5px] rounded-full bg-lime" aria-hidden="true"></span> Contenido &amp; social</figcaption>
             </figure>
           </article>
 
-          <article class="service" data-reveal>
-            <div class="service__content">
-              <div class="service__index">
-                <span class="service__kicker">Performance &amp; growth</span>
+          <article class="group/service grid items-center gap-6 border-y border-ink/[0.14] py-[42px] min-[981px]:grid-cols-[1.04fr_0.96fr] min-[981px]:gap-[clamp(36px,6vw,88px)] min-[981px]:py-[clamp(42px,5.5vw,76px)]" data-reveal>
+            <div class="relative z-[1] max-w-[680px] min-[981px]:max-w-[570px]">
+              <div class="flex items-center gap-3.5">
+                <span class="block h-px w-[22px] bg-blue"></span>
+                <span class="font-mono text-[10px] font-medium uppercase leading-tight tracking-[0.08em] text-muted">Performance &amp; growth</span>
               </div>
-              <h3 class="service__title">El cuánto<br>y el <em>dónde.</em></h3>
-              <p class="service__copy">Cada peso invertido tiene que saber por qué existe. Medimos, testeamos y escalamos lo que funciona. Sin humo y sin métricas de vanidad.</p>
-              <ul class="tags" aria-label="Servicios incluidos">
-                <li>Paid media</li>
-                <li>SEO</li>
-                <li>CRO</li>
-                <li>Analítica</li>
+              <h3 class="mt-6 text-[clamp(2.8rem,12vw,4.3rem)] font-medium leading-[0.9] tracking-[-0.062em] transition-transform duration-500 [&_em]:font-serif [&_em]:text-[1.05em] [&_em]:font-normal [&_em]:italic [&_em]:tracking-[-0.03em] [&_em]:text-blue group-hover/service:translate-x-1.5 min-[761px]:text-[clamp(2.7rem,4.9vw,5rem)] max-[760px]:group-hover/service:translate-x-0">El cuánto<br>y el <em>dónde.</em></h3>
+              <p class="mt-6 max-w-[480px] text-[14px] leading-[1.68] text-muted min-[761px]:text-[15px]">Cada peso invertido tiene que saber por qué existe. Medimos, testeamos y escalamos lo que funciona. Sin humo y sin métricas de vanidad.</p>
+              <ul class="mt-6 flex flex-wrap gap-[7px]" aria-label="Servicios incluidos">
+                <li class="rounded-full border border-ink/[0.14] px-[11px] py-[7px] font-mono text-[9.5px] leading-none tracking-[0.02em] text-ink-soft transition group-hover/service:border-ink/[0.26] group-hover/service:bg-bone-2">Paid media</li>
+                <li class="rounded-full border border-ink/[0.14] px-[11px] py-[7px] font-mono text-[9.5px] leading-none tracking-[0.02em] text-ink-soft transition group-hover/service:border-ink/[0.26] group-hover/service:bg-bone-2">SEO</li>
+                <li class="rounded-full border border-ink/[0.14] px-[11px] py-[7px] font-mono text-[9.5px] leading-none tracking-[0.02em] text-ink-soft transition group-hover/service:border-ink/[0.26] group-hover/service:bg-bone-2">CRO</li>
+                <li class="rounded-full border border-ink/[0.14] px-[11px] py-[7px] font-mono text-[9.5px] leading-none tracking-[0.02em] text-ink-soft transition group-hover/service:border-ink/[0.26] group-hover/service:bg-bone-2">Analítica</li>
               </ul>
-              <a class="service__cta" href="#contacto" data-service="Performance y growth">
-                Hablemos de performance <span class="service__arrow" aria-hidden="true">↗</span>
+              <a class="group/cta mt-8 inline-flex items-center gap-[13px] rounded-full border border-ink/[0.26] py-[13px] pl-[19px] pr-4 text-xs font-bold leading-none text-ink transition-[background-color,border-color,color] duration-[350ms] hover:border-ink hover:bg-ink hover:text-bone" href="#contacto" data-service="Performance y growth">
+                Hablemos de performance <span class="grid size-6 place-items-center rounded-full bg-lime text-[11px] text-ink transition-transform duration-500 group-hover/cta:rotate-45" aria-hidden="true">↗</span>
               </a>
             </div>
-            <figure class="service__media" data-reveal="clip">
-              <picture>
+            <figure class="group/media relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-blue-deep min-[981px]:rounded-[22px]" data-reveal="clip">
+              <picture class="block h-full w-full">
                 <source srcset="assets/img/performance.webp" type="image/webp">
-                <img src="assets/img/performance.jpg" alt="Portátil mostrando un panel de analítica y resultados de marketing" width="1600" height="1140" loading="lazy" decoding="async">
+                <img class="h-full w-full object-cover object-[center_48%] saturate-[0.82] contrast-[1.02] transition duration-1000 group-hover/media:scale-[1.035] group-hover/media:saturate-100" src="assets/img/performance.jpg" alt="Portátil mostrando un panel de analítica y resultados de marketing" width="1600" height="1140" loading="lazy" decoding="async">
               </picture>
-              <figcaption><span aria-hidden="true"></span> Performance &amp; growth</figcaption>
+              <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_54%,rgba(8,24,30,0.36)),linear-gradient(135deg,rgba(49,89,107,0.12),transparent_55%)]" aria-hidden="true"></div>
+              <figcaption class="absolute bottom-4 left-4 right-4 z-[1] flex items-center gap-2 rounded-full border border-bone/[0.18] bg-[#09191e]/[0.52] px-3 py-[9px] font-mono text-[9px] uppercase leading-none tracking-[0.05em] text-bone/80 backdrop-blur-md"><span class="size-[5px] rounded-full bg-lime" aria-hidden="true"></span> Performance &amp; growth</figcaption>
             </figure>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="manifesto" aria-labelledby="manifiesto-title">
+    <section class="overflow-hidden border-y border-bone/[0.12] bg-ink text-bone" aria-labelledby="manifiesto-title">
       <h2 class="sr-only" id="manifiesto-title">No hacemos ruido. Hacemos marcas.</h2>
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track">
-          <div class="marquee__group">
+      <div class="marquee overflow-hidden py-[clamp(18px,2.4vw,28px)]" aria-hidden="true">
+        <div class="flex w-max animate-marquee will-change-transform hover:[animation-play-state:paused]">
+          <div class="flex flex-none items-center gap-[0.38em] whitespace-nowrap pr-[0.38em] text-[clamp(2.2rem,11vw,3.7rem)] font-semibold uppercase leading-none tracking-[-0.055em] min-[761px]:text-[clamp(2.6rem,6vw,6.2rem)]">
             <span>No hacemos ruido.</span>
-            <span class="marquee__star">✦</span>
-            <span class="marquee__serif">Hacemos marcas.</span>
-            <span class="marquee__star">✦</span>
+            <span class="animate-spin-marquee font-serif text-[0.66em] font-normal text-lime">✦</span>
+            <span class="font-serif text-[1.04em] italic font-normal tracking-[-0.03em] text-lime normal-case">Hacemos marcas.</span>
+            <span class="animate-spin-marquee font-serif text-[0.66em] font-normal text-lime">✦</span>
           </div>
-          <div class="marquee__group">
+          <div class="flex flex-none items-center gap-[0.38em] whitespace-nowrap pr-[0.38em] text-[clamp(2.2rem,11vw,3.7rem)] font-semibold uppercase leading-none tracking-[-0.055em] min-[761px]:text-[clamp(2.6rem,6vw,6.2rem)]">
             <span>No hacemos ruido.</span>
-            <span class="marquee__star">✦</span>
-            <span class="marquee__serif">Hacemos marcas.</span>
-            <span class="marquee__star">✦</span>
+            <span class="animate-spin-marquee font-serif text-[0.66em] font-normal text-lime">✦</span>
+            <span class="font-serif text-[1.04em] italic font-normal tracking-[-0.03em] text-lime normal-case">Hacemos marcas.</span>
+            <span class="animate-spin-marquee font-serif text-[0.66em] font-normal text-lime">✦</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section process" id="metodo" aria-labelledby="metodo-title">
-      <div class="shell">
-        <div class="section-head section-head--split">
+    <section class="scroll-mt-28 pb-[86px] pt-20 min-[761px]:pb-[clamp(100px,12vw,154px)] min-[761px]:pt-[clamp(84px,10vw,132px)]" id="metodo" aria-labelledby="metodo-title">
+      <div class="mx-auto w-full max-w-[1280px] px-[clamp(20px,4vw,48px)]">
+        <div class="grid gap-7 min-[981px]:grid-cols-[1.2fr_0.8fr] min-[981px]:items-end min-[981px]:gap-[clamp(36px,6vw,96px)]">
           <div data-reveal>
-            <h2 class="h2" id="metodo-title">Menos reuniones.<br>Más <em>avances.</em></h2>
+            <h2 class="max-w-[780px] text-[clamp(2.45rem,9.4vw,4rem)] font-medium leading-[0.94] tracking-[-0.06em] [&_em]:font-serif [&_em]:text-[1.04em] [&_em]:font-normal [&_em]:italic [&_em]:tracking-[-0.025em] [&_em]:text-blue min-[761px]:text-[clamp(2.7rem,5.5vw,5.15rem)]" id="metodo-title">Menos reuniones.<br>Más <em>avances.</em></h2>
           </div>
-          <p class="section-intro" data-reveal style="--delay: 120ms;">Un proceso sencillo para problemas complejos. Tres actos, cero drama y una obsesión: que cada decisión tenga una razón.</p>
+          <p class="max-w-[560px] text-[15px] leading-[1.68] text-muted min-[981px]:max-w-[430px] min-[981px]:justify-self-end" data-reveal data-delay="120">Un proceso sencillo para problemas complejos. Tres actos, cero drama y una obsesión: que cada decisión tenga una razón.</p>
         </div>
 
-        <ol class="process__grid">
-          <li class="step" data-reveal>
-            <h3>Escuchar y cuestionar.</h3>
-            <p>Inmersión, research y una buena dosis de preguntas incómodas. Definimos el problema correcto antes de buscar la solución.</p>
-            <p class="step__meta">Semana 1–2 · Diagnóstico y estrategia</p>
+        <ol class="mt-10 grid grid-cols-1 gap-3.5 min-[761px]:mt-[clamp(46px,6vw,70px)] min-[981px]:grid-cols-3">
+          <li class="group relative flex min-h-[310px] flex-col overflow-hidden rounded-[22px] border border-ink/[0.14] bg-bone-2 p-6 transition duration-500 hover:-translate-y-1.5 hover:border-ink hover:bg-ink hover:text-bone min-[761px]:min-h-[300px] min-[981px]:min-h-[365px] min-[981px]:p-7" data-reveal>
+            <h3 class="max-w-[300px] text-[clamp(1.55rem,2.2vw,2rem)] font-medium leading-[1.04] tracking-[-0.048em]">Escuchar y cuestionar.</h3>
+            <p class="mt-4 max-w-[330px] text-[13.5px] leading-[1.65] text-muted transition-colors duration-500 group-hover:text-bone/[0.62]">Inmersión, research y una buena dosis de preguntas incómodas. Definimos el problema correcto antes de buscar la solución.</p>
+            <p class="mt-auto border-t border-ink/[0.14] pt-5 font-mono text-[9.5px] uppercase leading-[1.45] tracking-[0.04em] text-muted transition-colors duration-500 group-hover:border-bone/[0.18] group-hover:text-bone/[0.62]">Semana 1–2 · Diagnóstico y estrategia</p>
           </li>
-          <li class="step" data-reveal style="--delay: 100ms;">
-            <h3>Crear y probar.</h3>
-            <p>Traducimos la estrategia en identidad, contenido y campañas. Probamos rápido, aprendemos más rápido y no nos enamoramos de una idea.</p>
-            <p class="step__meta">Semana 3–6 · Producción y lanzamiento</p>
+          <li class="group relative flex min-h-[310px] flex-col overflow-hidden rounded-[22px] border border-ink/[0.14] bg-bone-2 p-6 transition duration-500 hover:-translate-y-1.5 hover:border-ink hover:bg-ink hover:text-bone min-[761px]:min-h-[300px] min-[981px]:min-h-[365px] min-[981px]:p-7" data-reveal data-delay="100">
+            <h3 class="max-w-[300px] text-[clamp(1.55rem,2.2vw,2rem)] font-medium leading-[1.04] tracking-[-0.048em]">Crear y probar.</h3>
+            <p class="mt-4 max-w-[330px] text-[13.5px] leading-[1.65] text-muted transition-colors duration-500 group-hover:text-bone/[0.62]">Traducimos la estrategia en identidad, contenido y campañas. Probamos rápido, aprendemos más rápido y no nos enamoramos de una idea.</p>
+            <p class="mt-auto border-t border-ink/[0.14] pt-5 font-mono text-[9.5px] uppercase leading-[1.45] tracking-[0.04em] text-muted transition-colors duration-500 group-hover:border-bone/[0.18] group-hover:text-bone/[0.62]">Semana 3–6 · Producción y lanzamiento</p>
           </li>
-          <li class="step" data-reveal style="--delay: 200ms;">
-            <h3>Medir y escalar.</h3>
-            <p>Leemos los datos, matamos lo que no funciona y amplificamos lo que sí. El crecimiento no es suerte; es un sistema.</p>
-            <p class="step__meta">Mes 2 en adelante · Optimización continua</p>
+          <li class="group relative flex min-h-[310px] flex-col overflow-hidden rounded-[22px] border border-ink/[0.14] bg-bone-2 p-6 transition duration-500 hover:-translate-y-1.5 hover:border-ink hover:bg-ink hover:text-bone min-[761px]:min-h-[300px] min-[981px]:min-h-[365px] min-[981px]:p-7" data-reveal data-delay="200">
+            <h3 class="max-w-[300px] text-[clamp(1.55rem,2.2vw,2rem)] font-medium leading-[1.04] tracking-[-0.048em]">Medir y escalar.</h3>
+            <p class="mt-4 max-w-[330px] text-[13.5px] leading-[1.65] text-muted transition-colors duration-500 group-hover:text-bone/[0.62]">Leemos los datos, matamos lo que no funciona y amplificamos lo que sí. El crecimiento no es suerte; es un sistema.</p>
+            <p class="mt-auto border-t border-ink/[0.14] pt-5 font-mono text-[9.5px] uppercase leading-[1.45] tracking-[0.04em] text-muted transition-colors duration-500 group-hover:border-bone/[0.18] group-hover:text-bone/[0.62]">Mes 2 en adelante · Optimización continua</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="quote" aria-labelledby="quote-title">
-      <div class="shell">
-        <div class="quote__grid">
-          <figure class="quote__media" data-reveal="clip">
-            <picture>
+    <section class="quote relative overflow-hidden bg-quote py-[76px] text-bone scroll-mt-28 min-[761px]:py-[clamp(82px,10vw,132px)]" aria-labelledby="quote-title">
+      <div class="pointer-events-none absolute -right-[14%] -top-[42%] aspect-square w-[min(62vw,800px)] rounded-full border border-bone/[0.12]" aria-hidden="true"></div>
+      <div class="mx-auto w-full max-w-[1280px] px-[clamp(20px,4vw,48px)]">
+        <div class="relative z-[1] grid grid-cols-1 items-center gap-11 min-[761px]:grid-cols-[0.78fr_1.22fr] min-[761px]:gap-[clamp(44px,7vw,106px)]">
+          <figure class="group/quote relative w-full max-w-[380px] rounded-[27px] border border-bone/20 bg-bone/[0.04] p-2 min-[761px]:max-w-[430px]" data-reveal="clip">
+            <picture class="block aspect-[4/5] w-full overflow-hidden rounded-[20px]">
               <source srcset="assets/img/portrait.webp" type="image/webp">
-              <img src="assets/img/portrait.jpg" alt="Retrato de Marina Ortiz, fundadora de MAREA" width="1200" height="1800" loading="lazy" decoding="async">
+              <img class="h-full w-full object-cover object-[center_22%] grayscale contrast-[1.08] brightness-[0.92] transition duration-1000 group-hover/quote:scale-[1.025] group-hover/quote:grayscale-[0.15] group-hover/quote:contrast-[1.03]" src="assets/img/portrait.jpg" alt="Retrato de Marina Ortiz, fundadora de MAREA" width="1200" height="1800" loading="lazy" decoding="async">
             </picture>
-            <figcaption>
+            <figcaption class="absolute bottom-[22px] left-[22px] right-[22px] z-[1] flex justify-between gap-4 rounded-xl border border-bone/[0.16] bg-[#09191e]/[0.62] px-3.5 py-3 font-mono text-[9px] uppercase leading-[1.3] tracking-[0.06em] backdrop-blur-md">
               <span>Marina Ortiz</span>
-              <span>Fundadora de MAREA</span>
+              <span class="text-right text-bone/[0.52]">Fundadora de MAREA</span>
             </figcaption>
           </figure>
 
-          <div class="quote__content" data-reveal style="--delay: 120ms;">
+          <div data-reveal data-delay="120">
             <h2 class="sr-only" id="quote-title">Testimonio de Marina Ortiz, fundadora de MAREA</h2>
-            <blockquote>
-              <p>“trazo nos ayudó a dejar de competir por precio y empezar a competir por <em>deseo.</em>”</p>
-              <footer>Marina Ortiz <span>— Fundadora de MAREA</span></footer>
+            <blockquote class="font-serif text-[clamp(2.2rem,8.8vw,3.4rem)] font-normal leading-[1.02] tracking-[-0.025em] min-[761px]:text-[clamp(2.15rem,3.6vw,4rem)]">
+              <p>“trazo nos ayudó a dejar de competir por precio y empezar a competir por <em class="italic text-lime">deseo.</em>”</p>
+              <footer class="mt-7 font-mono text-[9.5px] uppercase leading-normal tracking-[0.06em] text-bone/[0.72]">Marina Ortiz <span class="text-bone/[0.42]">— Fundadora de MAREA</span></footer>
             </blockquote>
-            <div class="quote__metrics">
+            <div class="mt-[38px] grid max-w-[480px] grid-cols-2 gap-4 border-t border-bone/[0.18] pt-6">
               <div>
-                <span class="quote__value">2,1×</span>
-                <span class="quote__label">leads calificados</span>
+                <span class="block text-[clamp(1.7rem,2.6vw,2.5rem)] font-semibold leading-none tracking-[-0.05em] text-lime tabular-nums">2,1×</span>
+                <span class="mt-[7px] block font-mono text-[9px] uppercase leading-[1.3] tracking-[0.05em] text-bone/[0.56]">leads calificados</span>
               </div>
               <div>
-                <span class="quote__value">−34%</span>
-                <span class="quote__label">costo de adquisición</span>
+                <span class="block text-[clamp(1.7rem,2.6vw,2.5rem)] font-semibold leading-none tracking-[-0.05em] text-lime tabular-nums">−34%</span>
+                <span class="mt-[7px] block font-mono text-[9px] uppercase leading-[1.3] tracking-[0.05em] text-bone/[0.56]">costo de adquisición</span>
               </div>
-              <p class="quote__note">Resultados en los primeros 90 días.</p>
+              <p class="col-span-2 font-mono text-[9px] uppercase tracking-[0.04em] text-bone/40">Resultados en los primeros 90 días.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="contact" id="contacto" aria-labelledby="contacto-title">
-      <div class="contact__star" aria-hidden="true">✦</div>
-      <div class="shell">
-        <div class="contact__grid">
-          <div class="contact__intro" data-reveal>
-            <h2 class="h2" id="contacto-title">¿Hacemos algo que <em>se note?</em></h2>
-            <p class="contact__lead">Contanos dónde estás y a dónde querés llegar. Te responderemos con ideas, no con un formulario automático.</p>
-            <div class="contact__details">
-              <a href="mailto:hola@trazo.studio">hola@trazo.studio <span aria-hidden="true">↗</span></a>
-              <p>Buenos Aires · Trabajamos en remoto<br>Respondemos en menos de 24 horas hábiles.</p>
+    <section class="contact relative m-3 overflow-hidden rounded-[28px] bg-contact py-[clamp(66px,8vw,112px)] text-ink scroll-mt-[100px] max-[760px]:m-2 max-[760px]:rounded-3xl" id="contacto" aria-labelledby="contacto-title">
+      <div class="pointer-events-none absolute -right-[12%] -top-[34%] aspect-square w-[min(58vw,760px)] rounded-full border border-ink/[0.14]" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-[4%] -top-[20%] aspect-square w-[min(38vw,520px)] rounded-full border border-ink/10" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-[2%] -top-[14%] animate-spin-slower select-none font-serif text-[clamp(14rem,32vw,34rem)] leading-none text-ink/[0.055] max-[760px]:-right-[12%] max-[760px]:-top-[4%] max-[760px]:text-[22rem]" aria-hidden="true">✦</div>
+      <div class="mx-auto w-full max-w-[1280px] px-[clamp(20px,4vw,48px)]">
+        <div class="relative z-[1] grid grid-cols-1 items-start gap-[46px] min-[981px]:grid-cols-[0.9fr_1.1fr] min-[981px]:gap-[clamp(42px,7vw,100px)]">
+          <div class="max-w-[620px] min-[981px]:max-w-[520px]" data-reveal>
+            <h2 class="max-w-[780px] text-[clamp(2.45rem,9.4vw,4rem)] font-medium leading-[0.94] tracking-[-0.06em] [&_em]:font-serif [&_em]:text-[1.04em] [&_em]:font-normal [&_em]:italic [&_em]:tracking-[-0.025em] [&_em]:text-blue min-[761px]:text-[clamp(2.7rem,5.5vw,5.15rem)]" id="contacto-title">¿Hacemos algo que <em>se note?</em></h2>
+            <p class="mt-[26px] max-w-[430px] text-[15px] leading-[1.68] text-ink/[0.74]">Contanos dónde estás y a dónde querés llegar. Te responderemos con ideas, no con un formulario automático.</p>
+            <div class="mt-[38px]">
+              <a class="inline-flex items-center gap-2 border-b-2 border-ink pb-[5px] text-[clamp(1.25rem,2vw,1.7rem)] font-bold leading-tight tracking-[-0.04em] transition-[opacity,gap] duration-300 hover:gap-[13px] hover:opacity-72" href="mailto:hola@trazo.studio">hola@trazo.studio <span class="text-[0.7em]" aria-hidden="true">↗</span></a>
+              <p class="mt-[18px] font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.04em] text-ink/60">Buenos Aires · Trabajamos en remoto<br>Respondemos en menos de 24 horas hábiles.</p>
             </div>
           </div>
 
-          <div class="form-card" data-reveal style="--delay: 140ms;">
-            <form class="contact-form" id="contact-form" novalidate>
-              <div class="form-head">
+          <div class="flex rounded-3xl border border-ink/10 bg-paper p-[clamp(22px,3.5vw,38px)] shadow-[0_30px_80px_rgba(54,65,6,0.16)] max-[760px]:px-[18px] max-[760px]:py-[22px]" data-reveal data-delay="140">
+            <form class="w-full" id="contact-form" novalidate>
+              <div class="mb-6 flex items-center gap-5 border-b border-ink/[0.14] pb-4 font-mono text-[9.5px] uppercase leading-none tracking-[0.07em] text-muted">
                 <p>Brief rápido</p>
               </div>
 
-              <div class="form-grid">
-                <div class="field">
-                  <label for="name">¿Cómo te llamás?</label>
-                  <input type="text" id="name" name="name" autocomplete="name" placeholder="Tu nombre" required aria-describedby="name-error">
-                  <p class="field__error" id="name-error" aria-live="polite"></p>
+              <div class="grid grid-cols-1 gap-0 min-[761px]:grid-cols-2 min-[761px]:gap-3.5">
+                <div class="field group/field mb-4 min-[761px]:mb-3.5">
+                  <label class="mb-[7px] block font-mono text-[9.5px] font-medium uppercase leading-[1.3] tracking-[0.06em] text-muted" for="name">¿Cómo te llamás?</label>
+                  <input class="h-12 w-full rounded-[11px] border border-ink/[0.15] bg-[#f7f4ed] px-3.5 text-sm text-ink outline-none transition placeholder:text-[#74786e] focus:border-ink focus:bg-paper focus:shadow-[0_0_0_3px_rgba(217,255,67,0.65)] group-data-[invalid=true]/field:border-[#c74335] group-data-[invalid=true]/field:bg-[#fff7f4]" type="text" id="name" name="name" autocomplete="name" placeholder="Tu nombre" required aria-describedby="name-error">
+                  <p class="field__error mt-1.5 text-[11px] font-semibold leading-snug text-[#ae2f22] empty:hidden" id="name-error" aria-live="polite"></p>
                 </div>
 
-                <div class="field">
-                  <label for="email">Tu mail</label>
-                  <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="hola@tuempresa.com" required aria-describedby="email-error">
-                  <p class="field__error" id="email-error" aria-live="polite"></p>
+                <div class="field group/field mb-4 min-[761px]:mb-3.5">
+                  <label class="mb-[7px] block font-mono text-[9.5px] font-medium uppercase leading-[1.3] tracking-[0.06em] text-muted" for="email">Tu mail</label>
+                  <input class="h-12 w-full rounded-[11px] border border-ink/[0.15] bg-[#f7f4ed] px-3.5 text-sm text-ink outline-none transition placeholder:text-[#74786e] focus:border-ink focus:bg-paper focus:shadow-[0_0_0_3px_rgba(217,255,67,0.65)] group-data-[invalid=true]/field:border-[#c74335] group-data-[invalid=true]/field:bg-[#fff7f4]" type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="hola@tuempresa.com" required aria-describedby="email-error">
+                  <p class="field__error mt-1.5 text-[11px] font-semibold leading-snug text-[#ae2f22] empty:hidden" id="email-error" aria-live="polite"></p>
                 </div>
               </div>
 
-              <div class="field">
-                <label for="service">¿Qué te interesa?</label>
-                <div class="select-wrap">
-                  <select id="service" name="service" required aria-describedby="service-error">
+              <div class="field group/field mb-4">
+                <label class="mb-[7px] block font-mono text-[9.5px] font-medium uppercase leading-[1.3] tracking-[0.06em] text-muted" for="service">¿Qué te interesa?</label>
+                <div class="relative">
+                  <select class="h-12 w-full cursor-pointer appearance-none rounded-[11px] border border-ink/[0.15] bg-[#f7f4ed] px-3.5 pr-[42px] text-sm text-ink outline-none transition focus:border-ink focus:bg-paper focus:shadow-[0_0_0_3px_rgba(217,255,67,0.65)] group-data-[invalid=true]/field:border-[#c74335] group-data-[invalid=true]/field:bg-[#fff7f4]" id="service" name="service" required aria-describedby="service-error">
                     <option value="" selected disabled>Elegí un servicio</option>
                     <option value="Estrategia y branding">Estrategia y branding</option>
                     <option value="Contenido y social">Contenido y social</option>
                     <option value="Performance y growth">Performance y growth</option>
                     <option value="Aún no lo sé">Aún no lo sé, hablemos</option>
                   </select>
-                  <span class="select-wrap__icon" aria-hidden="true">↓</span>
+                  <span class="pointer-events-none absolute right-[15px] top-1/2 -translate-y-1/2 text-[11px] leading-none text-muted" aria-hidden="true">↓</span>
                 </div>
-                <p class="field__error" id="service-error" aria-live="polite"></p>
+                <p class="field__error mt-1.5 text-[11px] font-semibold leading-snug text-[#ae2f22] empty:hidden" id="service-error" aria-live="polite"></p>
               </div>
 
-              <div class="field">
-                <label for="message">Contanos un poco más</label>
-                <textarea id="message" name="message" rows="4" placeholder="Tu reto, tu momento, tu idea…" required aria-describedby="message-error"></textarea>
-                <p class="field__error" id="message-error" aria-live="polite"></p>
+              <div class="field group/field mb-4">
+                <label class="mb-[7px] block font-mono text-[9.5px] font-medium uppercase leading-[1.3] tracking-[0.06em] text-muted" for="message">Contanos un poco más</label>
+                <textarea class="min-h-[104px] w-full resize-y rounded-[11px] border border-ink/[0.15] bg-[#f7f4ed] px-3.5 py-3 text-sm leading-snug text-ink outline-none transition placeholder:text-[#74786e] focus:border-ink focus:bg-paper focus:shadow-[0_0_0_3px_rgba(217,255,67,0.65)] group-data-[invalid=true]/field:border-[#c74335] group-data-[invalid=true]/field:bg-[#fff7f4]" id="message" name="message" rows="4" placeholder="Tu reto, tu momento, tu idea…" required aria-describedby="message-error"></textarea>
+                <p class="field__error mt-1.5 text-[11px] font-semibold leading-snug text-[#ae2f22] empty:hidden" id="message-error" aria-live="polite"></p>
               </div>
 
-              <div class="field field--check">
-                <label class="checkbox">
-                  <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
-                  <span class="checkbox__box" aria-hidden="true"></span>
+              <div class="field group/field mb-5 mt-1">
+                <label class="flex cursor-pointer items-start gap-2.5 text-xs leading-normal text-muted">
+                  <input class="peer sr-only" type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+                  <span class="relative mt-px size-[18px] shrink-0 rounded-[5px] border border-ink/[0.26] bg-[#f7f4ed] transition peer-checked:border-ink peer-checked:bg-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue after:absolute after:left-[6px] after:top-[2px] after:h-[9px] after:w-[5px] after:rotate-45 after:scale-0 after:border-b-[1.5px] after:border-r-[1.5px] after:border-lime after:transition-transform peer-checked:after:scale-100 group-data-[invalid=true]/field:border-[#c74335]" aria-hidden="true"></span>
                   <span>Acepto que trazo me escriba sobre este proyecto. Nada de spam.</span>
                 </label>
-                <p class="field__error" id="consent-error" aria-live="polite"></p>
+                <p class="field__error mt-1.5 text-[11px] font-semibold leading-snug text-[#ae2f22] empty:hidden" id="consent-error" aria-live="polite"></p>
               </div>
 
-              <div class="hp-field" aria-hidden="true">
+              <div class="absolute left-[-9999px] h-px w-px overflow-hidden" aria-hidden="true">
                 <label for="company">No rellenar</label>
                 <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
               </div>
 
-              <button class="btn btn--ink form-submit magnetic" type="submit">
+              <button class="form-submit magnetic group flex h-[54px] w-full items-center justify-between gap-3.5 rounded-full border border-transparent bg-ink px-5 text-[13px] font-bold leading-none text-bone transition-[background-color,color,transform] duration-[350ms] [transform:translate3d(var(--mx,0px),var(--my,0px),0)] hover:bg-blue disabled:cursor-wait disabled:opacity-70 max-[420px]:px-4" type="submit" data-magnetic>
                 <span data-submit-label>Enviar mensaje</span>
-                <span class="btn__icon" aria-hidden="true">↗</span>
+                <span class="grid size-[26px] place-items-center rounded-full bg-white/10 text-xs transition-transform duration-500 group-hover:rotate-45 group-hover:bg-lime/20" aria-hidden="true">↗</span>
               </button>
-              <p class="form-status" role="status" aria-live="polite"></p>
+              <p class="form-status mt-2.5 min-h-[18px] text-xs leading-snug text-muted" role="status" aria-live="polite"></p>
             </form>
 
-            <div class="form-success" hidden>
-              <span class="form-success__star" aria-hidden="true">✦</span>
-              <p class="form-success__kicker">Mensaje recibido</p>
-              <h3>Buena conversación<br>a la vista.</h3>
-              <p>Te escribimos en menos de 24 horas hábiles. Mientras tanto, podés seguir mirando lo que hacemos.</p>
-              <button class="btn btn--ink" type="button" data-form-reset>Enviar otro mensaje <span class="btn__icon" aria-hidden="true">↺</span></button>
+            <div class="form-success flex min-h-[0px] w-full flex-col items-start justify-center py-[34px] min-[761px]:min-h-[520px] min-[761px]:py-0" hidden>
+              <span class="mb-7 grid size-16 place-items-center rounded-full bg-lime text-[25px] text-ink" aria-hidden="true">✦</span>
+              <p class="font-mono text-[9.5px] font-medium uppercase leading-none tracking-[0.08em] text-muted">Mensaje recibido</p>
+              <h3 class="mt-4 text-[clamp(2rem,3vw,2.7rem)] font-medium leading-[0.98] tracking-[-0.05em]">Buena conversación<br>a la vista.</h3>
+              <p class="mt-[18px] max-w-[350px] text-sm leading-[1.62] text-muted">Te escribimos en menos de 24 horas hábiles. Mientras tanto, podés seguir mirando lo que hacemos.</p>
+              <button class="group mt-[30px] inline-flex min-h-[52px] items-center justify-center gap-3.5 rounded-full bg-ink px-[22px] text-[13px] font-bold leading-none text-bone transition-colors duration-[350ms] hover:bg-blue" type="button" data-form-reset>Enviar otro mensaje <span class="grid size-[26px] place-items-center rounded-full bg-white/10 text-xs transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">↺</span></button>
             </div>
           </div>
         </div>
@@ -480,42 +677,42 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="shell">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <a class="brand brand--light" href="#inicio" aria-label="trazo, volver al inicio">
-            <span class="brand__mark" aria-hidden="true">✦</span>
-            <span class="brand__name">trazo<span class="brand__reg">®</span></span>
+  <footer class="footer overflow-hidden bg-ink pb-6 pt-[clamp(64px,8vw,96px)] text-bone">
+    <div class="mx-auto w-full max-w-[1280px] px-[clamp(20px,4vw,48px)]">
+      <div class="grid grid-cols-1 gap-[34px] border-b border-bone/[0.14] pb-[46px] min-[761px]:grid-cols-2 min-[981px]:grid-cols-[1.3fr_0.65fr_0.65fr] min-[981px]:gap-12 max-[760px]:gap-[34px]">
+        <div class="max-[980px]:col-span-full max-[760px]:col-span-1">
+          <a class="group inline-flex items-start gap-[7px] text-[29px] font-extrabold leading-none tracking-[-0.055em] text-bone" href="#inicio" aria-label="trazo, volver al inicio">
+            <span class="translate-y-px text-[15px] font-normal leading-none text-lime transition-transform duration-500 group-hover:rotate-90" aria-hidden="true">✦</span>
+            <span>trazo<span class="ml-0.5 inline-block align-top text-[8px] font-medium tracking-normal">®</span></span>
           </a>
-          <p>Marketing con intención.<br>Buenos Aires · remoto · donde haga falta.</p>
+          <p class="mt-[18px] text-[13px] leading-relaxed text-bone/60">Marketing con intención.<br>Buenos Aires · remoto · donde haga falta.</p>
         </div>
 
-        <nav class="footer__nav" aria-label="Navegación del pie">
-          <a href="#servicios">Servicios <span aria-hidden="true">↗</span></a>
-          <a href="#metodo">Método <span aria-hidden="true">↗</span></a>
-          <a href="#estudio">Estudio <span aria-hidden="true">↗</span></a>
-          <a href="#contacto">Contacto <span aria-hidden="true">↗</span></a>
+        <nav class="flex flex-col items-start gap-[9px]" aria-label="Navegación del pie">
+          <a class="inline-flex items-center gap-[7px] text-[13px] leading-normal text-bone/70 transition-[color,gap] duration-300 hover:gap-[11px] hover:text-lime" href="#servicios">Servicios <span class="text-[10px] text-lime" aria-hidden="true">↗</span></a>
+          <a class="inline-flex items-center gap-[7px] text-[13px] leading-normal text-bone/70 transition-[color,gap] duration-300 hover:gap-[11px] hover:text-lime" href="#metodo">Método <span class="text-[10px] text-lime" aria-hidden="true">↗</span></a>
+          <a class="inline-flex items-center gap-[7px] text-[13px] leading-normal text-bone/70 transition-[color,gap] duration-300 hover:gap-[11px] hover:text-lime" href="#estudio">Estudio <span class="text-[10px] text-lime" aria-hidden="true">↗</span></a>
+          <a class="inline-flex items-center gap-[7px] text-[13px] leading-normal text-bone/70 transition-[color,gap] duration-300 hover:gap-[11px] hover:text-lime" href="#contacto">Contacto <span class="text-[10px] text-lime" aria-hidden="true">↗</span></a>
         </nav>
 
-        <div class="footer__contact">
-          <p>Hablemos</p>
-          <a href="mailto:hola@trazo.studio">hola@trazo.studio</a>
-          <div class="footer__social">
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <div>
+          <p class="font-mono text-[9px] uppercase tracking-[0.07em] text-bone/[0.58]">Hablemos</p>
+          <a class="mt-3 inline-block border-b border-bone/[0.28] text-[15px] tracking-[-0.02em] text-bone transition-colors duration-300 hover:border-lime hover:text-lime" href="mailto:hola@trazo.studio">hola@trazo.studio</a>
+          <div class="mt-5 flex gap-4">
+            <a class="font-mono text-[9px] uppercase tracking-[0.05em] text-bone/[0.68] transition-colors duration-300 hover:text-lime" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="font-mono text-[9px] uppercase tracking-[0.05em] text-bone/[0.68] transition-colors duration-300 hover:text-lime" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
       </div>
 
-      <div class="footer__word" aria-hidden="true">trazo<span>®</span></div>
+      <div class="mb-[clamp(28px,4vw,46px)] mt-[clamp(44px,6vw,72px)] flex select-none items-start text-[clamp(5.8rem,27vw,11rem)] font-bold leading-[0.7] tracking-[-0.095em] min-[761px]:text-[clamp(6rem,20.3vw,20rem)]" aria-hidden="true">trazo<span class="ml-[0.13em] mt-[0.23em] font-mono text-[0.13em] font-medium leading-none tracking-normal text-lime">®</span></div>
 
-      <div class="footer__bottom">
-        <div class="footer__credit">
+      <div class="flex flex-col items-start justify-between gap-2.5 border-t border-bone/[0.14] pt-[22px] font-mono text-[8.5px] uppercase leading-relaxed tracking-[0.04em] text-bone/60 min-[761px]:flex-row min-[761px]:items-start min-[761px]:gap-6">
+        <div>
           <p>© <span data-year>2026</span> Desarrollado por Lucas Villegas · Proyecto personal</p>
-          <p>trazo® es una marca ficticia. Esta web es una demostración de diseño y desarrollo.</p>
+          <p class="mt-2 max-w-[62ch] font-sans text-[11px] normal-case leading-[1.55] tracking-normal text-bone/[0.64]">trazo® es una marca ficticia. Esta web es una demostración de diseño y desarrollo.</p>
         </div>
-        <a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+        <a class="shrink-0 whitespace-nowrap text-bone/[0.65] transition-colors duration-300 hover:text-lime" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>

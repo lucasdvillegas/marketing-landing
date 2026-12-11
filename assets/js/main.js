@@ -10,7 +10,7 @@
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const header = document.querySelector("[data-header]");
   const progress = document.querySelector("[data-progress]");
-  const navLinks = Array.from(document.querySelectorAll(".nav-pill a"));
+  const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
   const sectionIds = ["inicio", "estudio", "servicios", "metodo", "contacto"];
   let scrollTicking = false;
 
@@ -20,7 +20,7 @@
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 
     if (header) {
-      header.classList.toggle("is-scrolled", y > 32);
+      header.dataset.scrolled = y > 32 ? "true" : "false";
     }
 
     if (progress) {
@@ -90,6 +90,7 @@
     menu.removeAttribute("inert");
     menu.setAttribute("aria-hidden", "false");
     menu.classList.add("is-open");
+    menu.dataset.open = "true";
     if (menuOpen) menuOpen.setAttribute("aria-expanded", "true");
     pageRegions.forEach((region) => region.setAttribute("inert", ""));
     document.body.classList.add("menu-open");
@@ -101,6 +102,7 @@
     if (!menu) return;
     menuIsOpen = false;
     menu.classList.remove("is-open");
+    menu.dataset.open = "false";
     menu.setAttribute("aria-hidden", "true");
     menu.setAttribute("inert", "");
     if (menuOpen) menuOpen.setAttribute("aria-expanded", "false");
@@ -188,7 +190,9 @@
   const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
 
   const showEverything = () => {
-    revealItems.forEach((item) => item.classList.add("is-in"));
+    revealItems.forEach((item) => {
+      item.dataset.in = "true";
+    });
   };
 
   if (reduceMotion.matches || !("IntersectionObserver" in window)) {
@@ -198,7 +202,7 @@
       (entries, observer) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-in");
+          entry.target.dataset.in = "true";
           observer.unobserve(entry.target);
         });
       },
@@ -290,7 +294,7 @@
     const errorId = input.getAttribute("aria-describedby");
     const errorElement = errorId ? document.getElementById(errorId) : null;
 
-    if (field) field.classList.remove("is-invalid");
+    if (field) delete field.dataset.invalid;
     input.removeAttribute("aria-invalid");
     if (errorElement) errorElement.textContent = "";
   };
@@ -300,7 +304,7 @@
     const errorId = input.getAttribute("aria-describedby");
     const errorElement = errorId ? document.getElementById(errorId) : null;
 
-    if (field) field.classList.add("is-invalid");
+    if (field) field.dataset.invalid = "true";
     input.setAttribute("aria-invalid", "true");
     if (errorElement) errorElement.textContent = message;
   };
